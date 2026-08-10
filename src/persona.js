@@ -3,7 +3,7 @@ export const persona = {
     secondName: "Wildeboer",
     description: "quantitative and computational biologist",
     email: "thomas.wildeboer@mail.utoronto.ca",
-    story: "I am currently a PhD candidate at the Department of Ecology and Evolutionary Biology in the University of Toronto, advised by Jacqueline Sztepanacz and Tomomi Parins-Fukuchi. My current interests span mathematical and computational biology, quantitative genetics and genomics, and scientific software development.",
+    story: "I am currently a PhD candidate at the Department of Ecology and Evolutionary Biology in the University of Toronto, advised by Jacqueline Sztepanacz and Tomomi Parins-Fukuchi. My current interests span mathematical and computational biology, quantitative genetics and genomics, and evolutionary theory.",
     sections: {
       links: [
         {
