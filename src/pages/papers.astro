@@ -1,0 +1,35 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SectionTitle from "../components/SectionTitle.astro";
+import Paper from "../components/Paper.astro";
+import { persona } from "../persona";
+import { papers } from "../data/papers";
+
+const fullName = persona.firstName + " " + persona.secondName;
+const years = [...new Set(papers.map((p) => p.year))].sort((a, b) => b - a);
+---
+
+<Layout title={`Papers · ${fullName}`} desc={`Publications and preprints by ${fullName}`}>
+  <header>
+    <h1>Papers</h1>
+  </header>
+
+  {
+    years.map((y) => (
+      <section>
+        <SectionTitle title={String(y)} />
+        <div class="stack">
+          {papers.filter((p) => p.year === y).map((p) => <Paper paper={p} />)}
+        </div>
+      </section>
+    ))
+  }
+</Layout>
+
+<style>
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+</style>

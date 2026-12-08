@@ -1,14 +1,24 @@
 ---
 interface Props {
-    title: string;
-    description: string;
+  title: string;
+  role?: string;
 }
 
-const { title, description } = Astro.props
+const { title, role } = Astro.props;
 ---
 
 <header>
-    <h1 class="text-base text-l/primary dark:text-d/primary">{title}</h1>
-    <p class="text-sm text-l/tertiary dark:text-d/tertiary">{description}</p>
-  
+  <h1 class="display">{title}</h1>
+  {role && <p class="role">{role}</p>}
 </header>
+
+<style>
+  h1 {
+    margin: 0 0 var(--space-2);
+  }
+  .role {
+    font: 400 13px/19px var(--font-mono);
+    color: var(--ink-muted);
+    margin: 0;
+  }
+</style>

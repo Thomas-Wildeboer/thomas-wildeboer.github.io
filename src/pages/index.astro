@@ -1,52 +1,50 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
-import Story from "../components/Story.astro";
 import SectionTitle from "../components/SectionTitle.astro";
+import Paper from "../components/Paper.astro";
 import { persona } from "../persona";
-import List from "../components/List.astro";
-import ListItem from "../components/ListItem.astro";
-import Section from "../components/Section.astro";
+import { papers } from "../data/papers";
+
 const fullName = persona.firstName + " " + persona.secondName;
+const recent = papers.slice(0, 2);
 ---
 
 <Layout title={fullName} desc={persona.description}>
-  <Header title={fullName} description={persona.description} />
-  <Story story={persona.story} />
-  <Section>
-    <!-- 
-    <SectionTitle title="publications/pre-prints" />
-    <List>
-      {
-        persona.sections.publications.map((e) => (
-          <ListItem title={e.title} desc={e.desc} url={e.url} />
-        ))
-      }
-    </List>
-    <SectionTitle title="projects" />
-    <List>
-      {
-        persona.sections.projects.map((e) => (
-          <ListItem title={e.title} desc={e.desc} url={e.url} />
-        ))
-      }
-    </List>
-    -->
-    <SectionTitle title="affiliations" />
-    <List>
-      {
-        persona.sections.affiliations.map((e) => (
-          <ListItem title={e.title} url={e.url} desc="" />
-        ))
-      }
-    </List>
-    <SectionTitle title="personal links" />
-    <List>
-      {
-        persona.sections.links.map((e) => (
-          <ListItem title={e.title} desc={e.desc} url={e.url} />
-        ))
-      }
-    </List>
-  </Section>
+  <Header title={fullName} role={persona.role} />
+
+  <section>
+    <p class="story">{persona.story}</p>
+  </section>
+
+  <section>
+    <SectionTitle title="Recent papers" />
+    <div class="stack">
+      {recent.map((p) => <Paper paper={p} compact />)}
+    </div>
+    <p class="more"><a href="/papers/">all papers →</a></p>
+  </section>
+
+  <section>
+    <SectionTitle title="Affiliations" />
+    <ul class="links">
+      {persona.sections.affiliations.map((a) => <li><a href={a.url}>{a.title}</a></li>)}
+    </ul>
+  </section>
 </Layout>
+
+<style>
+  .story {
+    font-size: 17px;
+    line-height: 28px;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .more {
+    margin: var(--space-3) 0 0;
+    font: 400 13px/19px var(--font-mono);
+  }
+</style>

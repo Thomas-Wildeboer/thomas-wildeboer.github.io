@@ -1,9 +1,11 @@
 ---
 interface Props {
-    title: string
+  title: string;
 }
 
-const { title } = Astro.props
+const { title } = Astro.props;
 ---
 
-<h3 id={title.toLowerCase()} class="text-base text-l/primary dark:text-d/primary">{title}</h3>
+<div class="section-title">
+  <h2 id={title.toLowerCase().replace(/\s+/g, "-")}>{title}</h2>
+</div>

@@ -1,0 +1,31 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { persona } from "../persona";
+
+const fullName = persona.firstName + " " + persona.secondName;
+---
+
+<Layout title={`Page not found · ${fullName}`} desc={persona.description}>
+  <header>
+    <p class="code">404</p>
+    <h1>Page not found</h1>
+    <p class="muted">That page doesn't exist or has moved.</p>
+    <p class="links-row">
+      <a href="/">about</a>
+      <a href="/papers/">papers</a>
+    </p>
+  </header>
+</Layout>
+
+<style>
+  .code {
+    font: 500 13px/19px var(--font-mono);
+    color: var(--ink-muted);
+    margin: 0 0 var(--space-2);
+  }
+  .links-row {
+    display: flex;
+    gap: var(--space-4);
+    font: 400 13px/19px var(--font-mono);
+  }
+</style>

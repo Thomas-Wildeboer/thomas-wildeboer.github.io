@@ -1,0 +1,153 @@
+---
+import { me } from "../data/papers";
+
+interface Props {
+  paper: {
+    title: string;
+    authors: string[];
+    journal: string;
+    year: number;
+    volume?: number;
+    issue?: number;
+    pages?: string;
+    doi?: string;
+    status?: string;
+    abstract?: string;
+    bibtex?: string;
+  };
+  compact?: boolean;
+}
+
+const { paper: p, compact = false } = Astro.props;
+const url = p.doi ? `https://doi.org/${p.doi}` : undefined;
+const cite = [p.volume && `${p.volume}`, p.issue && `(${p.issue})`, p.pages && `: ${p.pages}`]
+  .filter(Boolean)
+  .join("");
+---
+
+<article class="card paper">
+  {
+    (compact || (p.status && p.status !== "published")) && (
+      <p class="meta">
+        {compact && <span class="year">{p.year}</span>}
+        {p.status && p.status !== "published" && <span class="tag">{p.status}</span>}
+      </p>
+    )
+  }
+  <h3>
+    {url ? <a href={url} set:html={p.title} /> : <span set:html={p.title} />}
+  </h3>
+  <p class="authors">
+    {
+      p.authors.map((a, i) => (
+        <>
+          {a === me ? <strong>{a}</strong> : a}
+          {i < p.authors.length - 1 && ", "}
+        </>
+      ))
+    }
+  </p>
+  <p class="venue">
+    <em>{p.journal}</em>{cite && <span class="mono"> {cite}</span>}
+  </p>
+  {
+    !compact && (
+      <div class="actions">
+        {url && (
+          <a class="btn" href={url}>
+            doi
+          </a>
+        )}
+        {p.abstract && (
+          <details>
+            <summary class="btn">abstract</summary>
+            <p class="abstract" set:html={p.abstract} />
+          </details>
+        )}
+        {p.bibtex && (
+          <details>
+            <summary class="btn">bibtex</summary>
+            <pre>{p.bibtex}</pre>
+          </details>
+        )}
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .paper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .paper p {
+    margin: 0;
+  }
+  .meta {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+  }
+  .year {
+    font: 500 12px/16px var(--font-mono);
+    color: var(--ink-muted);
+  }
+  h3 {
+    margin: 0;
+  }
+  h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  h3 a:hover {
+    color: var(--brand-blue);
+    text-decoration: underline;
+  }
+  .authors {
+    font-size: 15px;
+    color: var(--ink-muted);
+  }
+  .authors strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .venue {
+    font-size: 15px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+  .btn {
+    text-decoration: none;
+    display: inline-block;
+  }
+  details[open] {
+    flex-basis: 100%;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] > summary {
+    background: var(--brand-blue-tint);
+    border-color: var(--brand-blue);
+  }
+  .abstract,
+  pre {
+    flex-basis: 100%;
+    margin: var(--space-2) 0 0;
+  }
+  .abstract {
+    font-size: 15px;
+    line-height: 24px;
+  }
+  pre {
+    white-space: pre-wrap;
+  }
+</style>
